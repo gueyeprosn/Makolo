@@ -54,10 +54,13 @@ export function categoryIcon(slug?: string | null): LucideIcon {
 interface CategoryCardProps {
   category: Category;
   className?: string;
+  /** `large` occupe deux colonnes et deux lignes dans une grille bento. */
+  size?: 'default' | 'large';
 }
 
-export function CategoryCard({ category, className }: CategoryCardProps) {
+export function CategoryCard({ category, className, size = 'default' }: CategoryCardProps) {
   const Icon = categoryIcon(category.slug);
+  const large = size === 'large';
 
   return (
     <Link
@@ -65,15 +68,23 @@ export function CategoryCard({ category, className }: CategoryCardProps) {
       className={cn(
         'group flex flex-col justify-between gap-6 rounded-2xl border border-doux-200 bg-white p-5 shadow-card transition-all duration-200',
         'hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-card-hover focus-visible:ring-2 focus-visible:ring-orange',
+        large && 'justify-center gap-8 p-7 sm:p-8',
         className,
       )}
     >
-      <span className="flex size-12 items-center justify-center rounded-xl bg-ivoire text-nuit transition-colors group-hover:bg-orange group-hover:text-white">
-        <Icon className="size-6" aria-hidden="true" />
+      <span
+        className={cn(
+          'flex items-center justify-center rounded-xl bg-ivoire text-nuit transition-colors group-hover:bg-orange group-hover:text-white',
+          large ? 'size-16' : 'size-12',
+        )}
+      >
+        <Icon className={large ? 'size-8' : 'size-6'} aria-hidden="true" />
       </span>
       <span className="block">
-        <span className="block text-base font-semibold text-nuit">{category.name}</span>
-        {category.description && <span className="mt-1 block text-sm text-doux">{category.description}</span>}
+        <span className={cn('block font-semibold text-nuit', large ? 'text-xl' : 'text-base')}>{category.name}</span>
+        {category.description && (
+          <span className={cn('mt-1 block text-doux', large ? 'text-base' : 'text-sm')}>{category.description}</span>
+        )}
       </span>
       <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-orange-600">
         Voir les offres

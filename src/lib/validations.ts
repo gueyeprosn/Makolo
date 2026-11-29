@@ -27,9 +27,9 @@ export const registerSchema = z
       .regex(/^(\+221)?[\s.-]?(7[0678])[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}$/, 'Numéro sénégalais invalide (ex. 77 123 45 67).')
       .optional()
       .or(z.literal('')),
-    city: z.enum(cityValues, { errorMap: () => ({ message: 'Veuillez sélectionner une ville.' }) }),
+    city: z.enum(cityValues, { error: 'Veuillez sélectionner une ville.' }),
     role: z.enum(['client', 'provider'], {
-      errorMap: () => ({ message: 'Veuillez choisir un type de compte.' }),
+      error: 'Veuillez choisir un type de compte.',
     }),
     password: z
       .string()
@@ -38,7 +38,7 @@ export const registerSchema = z
       .regex(/[0-9]/, 'Le mot de passe doit contenir au moins un chiffre.'),
     confirm_password: z.string().min(1, 'Veuillez confirmer le mot de passe.'),
     accept_terms: z.literal(true, {
-      errorMap: () => ({ message: 'Vous devez accepter les conditions d’utilisation.' }),
+      error: 'Vous devez accepter les conditions d’utilisation.',
     }),
   })
   .refine((data) => data.password === data.confirm_password, {
@@ -79,7 +79,7 @@ export const profileSchema = z.object({
     .regex(/^(\+221)?[\s.-]?(7[0678])[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}$/, 'Numéro sénégalais invalide (ex. 77 123 45 67).')
     .optional()
     .or(z.literal('')),
-  city: z.enum(cityValues, { errorMap: () => ({ message: 'Veuillez sélectionner une ville.' }) }),
+  city: z.enum(cityValues, { error: 'Veuillez sélectionner une ville.' }),
   bio: z.string().max(600, 'La description ne doit pas dépasser 600 caractères.').optional().or(z.literal('')),
 });
 export type ProfileValues = z.infer<typeof profileSchema>;
@@ -99,23 +99,25 @@ export const listingSchema = z.object({
     .min(30, 'La description doit contenir au moins 30 caractères.')
     .max(2000, 'La description ne doit pas dépasser 2000 caractères.'),
   price: z.coerce
-    .number({ invalid_type_error: 'Le prix doit être un nombre.' })
+    .number({ error: 'Le prix doit être un nombre.' })
     .positive('Le prix doit être supérieur à 0.')
     .max(50_000_000, 'Le prix saisi semble incorrect.'),
   price_unit: z.enum(['jour', 'evenement', 'unite', 'heure', 'semaine'], {
-    errorMap: () => ({ message: 'Veuillez sélectionner une unité de prix.' }),
+    error: 'Veuillez sélectionner une unité de prix.',
   }),
   quantity: z.coerce
-    .number({ invalid_type_error: 'La quantité doit être un nombre.' })
+    .number({ error: 'La quantité doit être un nombre.' })
     .int('La quantité doit être un nombre entier.')
     .min(1, 'La quantité disponible doit être au moins de 1.')
     .max(100_000, 'La quantité saisie semble incorrecte.'),
-  city: z.enum(cityValues, { errorMap: () => ({ message: 'Veuillez sélectionner une ville.' }) }),
+  city: z.enum(cityValues, { error: 'Veuillez sélectionner une ville.' }),
   address: z.string().max(160, "L'adresse est trop longue.").optional().or(z.literal('')),
   conditions: z.string().max(1000, 'Les conditions ne doivent pas dépasser 1000 caractères.').optional().or(z.literal('')),
   availability_status: z.boolean(),
 });
 export type ListingValues = z.infer<typeof listingSchema>;
+/** Type des champs tels que saisis dans le formulaire, avant coercition (`price`/`quantity` non encore convertis en nombre). */
+export type ListingFormInput = z.input<typeof listingSchema>;
 
 /* -------------------------------------------------------------------------- */
 /* Demande de réservation                                                      */
@@ -131,7 +133,7 @@ export const bookingSchema = z
     /** Date de reprise du matériel. */
     requested_to: z.string().min(1, 'Veuillez sélectionner une date de fin.'),
     quantity: z.coerce
-      .number({ invalid_type_error: 'La quantité doit être un nombre.' })
+      .number({ error: 'La quantité doit être un nombre.' })
       .int('La quantité doit être un nombre entier.')
       .min(1, 'La quantité doit être au moins de 1.'),
     message: z.string().max(600, 'Le message ne doit pas dépasser 600 caractères.').optional().or(z.literal('')),
@@ -141,6 +143,8 @@ export const bookingSchema = z
     path: ['requested_to'],
   });
 export type BookingValues = z.infer<typeof bookingSchema>;
+/** Type des champs tels que saisis dans le formulaire, avant coercition (`quantity` non encore converti en nombre). */
+export type BookingFormInput = z.input<typeof bookingSchema>;
 
 /* -------------------------------------------------------------------------- */
 /* Catégorie (back-office)                                                     */
