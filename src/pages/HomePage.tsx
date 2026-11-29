@@ -22,6 +22,7 @@ import { CategoryCard, categoryIcon } from '@/components/listings/CategoryCard';
 import { ListingCard } from '@/components/listings/ListingCard';
 import { useCategories, useListings } from '@/hooks/use-listings';
 import { useDocumentTitle } from '@/hooks/use-document-title';
+import { cn } from '@/lib/utils';
 import { CITIES } from '@/constants';
 import heroCloseup from '@/assets/hero/hero-event-closeup.jpg';
 import heroWide from '@/assets/hero/hero-event-wide.jpg';
@@ -101,75 +102,61 @@ export function HomePage() {
     <>
       {/* ---------------------------------------------------------------- Hero */}
       <section className="relative overflow-hidden bg-nuit">
-        <div
+        <img
+          src={heroWide}
+          alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-orange/20 blur-3xl"
+          className="absolute inset-0 size-full object-cover"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-40 -left-24 size-96 rounded-full bg-white/5 blur-3xl"
+          className="absolute inset-0 bg-gradient-to-r from-nuit via-nuit/95 to-nuit/60"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-nuit via-transparent to-transparent"
         />
 
         <div className="container relative pb-24 pt-14 sm:pb-28 sm:pt-20 lg:pb-32 lg:pt-24">
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-            <div className="max-w-xl">
-              <Badge variant="orange" className="mb-5 border-transparent bg-orange text-white">
-                <Sparkles aria-hidden="true" />
-                Louez • Célébrez • Simplement
-              </Badge>
+          <div className="max-w-xl">
+            <Badge variant="orange" className="mb-5 border-transparent bg-orange text-white">
+              <Sparkles aria-hidden="true" />
+              Louez • Célébrez • Simplement
+            </Badge>
 
-              <h1 className="makalo-h1 text-white">Tout ce qu'il vous faut pour vos événements.</h1>
+            <h1 className="makalo-h1 text-white">Tout ce qu'il vous faut pour vos événements.</h1>
 
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-nuit-100 sm:text-lg">
-                Trouvez et réservez facilement du matériel événementiel auprès de prestataires au Sénégal.
-              </p>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-nuit-100 sm:text-lg">
+              Trouvez et réservez facilement du matériel événementiel auprès de prestataires au Sénégal.
+            </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button asChild variant="accent" size="lg">
-                  <Link to="/materiel">
-                    Voir le matériel
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  size="lg"
-                  className="border-nuit-400 bg-transparent text-white hover:bg-white hover:text-nuit"
-                >
-                  <Link to="/inscription?role=prestataire">Publier une offre</Link>
-                </Button>
-              </div>
-
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-nuit-100">
-                <li className="inline-flex items-center gap-1.5">
-                  <MapPin className="size-4 text-orange" aria-hidden="true" />
-                  {CITIES.length} villes couvertes
-                </li>
-                <li className="inline-flex items-center gap-1.5">
-                  <CalendarCheck className="size-4 text-orange" aria-hidden="true" />
-                  Disponibilité vérifiée par période
-                </li>
-              </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Button asChild variant="accent" size="lg">
+                <Link to="/materiel">
+                  Voir le matériel
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-nuit-400 bg-transparent text-white hover:bg-white hover:text-nuit"
+              >
+                <Link to="/inscription?role=prestataire">Publier une offre</Link>
+              </Button>
             </div>
 
-            <div className="relative mx-auto w-full max-w-lg">
-              <img
-                src={heroWide}
-                alt="Tente de réception, chaises et guirlandes lumineuses installées pour un événement en soirée"
-                className="aspect-[16/9] w-full rounded-3xl object-cover shadow-pop"
-                width={1376}
-                height={768}
-              />
-              <img
-                src={heroCloseup}
-                alt=""
-                aria-hidden="true"
-                width={1200}
-                height={896}
-                className="absolute -bottom-8 -left-6 hidden aspect-[4/3] w-56 rounded-2xl border-4 border-white object-cover shadow-pop sm:w-64 lg:block"
-              />
-            </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-nuit-100">
+              <li className="inline-flex items-center gap-1.5">
+                <MapPin className="size-4 text-orange" aria-hidden="true" />
+                {CITIES.length} villes couvertes
+              </li>
+              <li className="inline-flex items-center gap-1.5">
+                <CalendarCheck className="size-4 text-orange" aria-hidden="true" />
+                Disponibilité vérifiée par période
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -294,9 +281,9 @@ export function HomePage() {
           </div>
 
           {categoriesQuery.isPending && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="grid grid-flow-row-dense grid-cols-2 auto-rows-[9rem] gap-4 sm:grid-cols-4 sm:auto-rows-[11rem] lg:grid-cols-6">
               {Array.from({ length: 10 }).map((_, index) => (
-                <div key={index} className="skeleton h-52 rounded-2xl" />
+                <div key={index} className={cn('skeleton rounded-2xl', index < 2 && 'col-span-2 row-span-2')} />
               ))}
             </div>
           )}
@@ -304,9 +291,14 @@ export function HomePage() {
           {categoriesQuery.isError && <ErrorState onRetry={() => categoriesQuery.refetch()} />}
 
           {categoriesQuery.data && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-              {categoriesQuery.data.slice(0, 10).map((category) => (
-                <CategoryCard key={category.id} category={category} />
+            <div className="grid grid-flow-row-dense grid-cols-2 auto-rows-[9rem] gap-4 sm:grid-cols-4 sm:auto-rows-[11rem] lg:grid-cols-6">
+              {categoriesQuery.data.slice(0, 10).map((category, index) => (
+                <CategoryCard
+                  key={category.id}
+                  category={category}
+                  size={index < 2 ? 'large' : 'default'}
+                  className={index < 2 ? 'col-span-2 row-span-2' : undefined}
+                />
               ))}
             </div>
           )}
@@ -349,20 +341,34 @@ export function HomePage() {
       </section>
 
       {/* ------------------------------------------------------- Réassurance */}
-      <section className="border-y border-doux-200 bg-white py-10 sm:py-12" aria-label="Pourquoi MAKALO">
-        <div className="container grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST_POINTS.map((point) => (
-            <div key={point.title} className="flex flex-col items-start gap-3">
-              <point.icon className="size-7 text-orange" aria-hidden="true" />
-              <h3 className="text-sm font-bold text-nuit">{point.title}</h3>
-              <p className="text-sm leading-relaxed text-doux">{point.description}</p>
-            </div>
-          ))}
+      <section className="border-y border-doux-200 bg-white py-12 sm:py-16" aria-label="Pourquoi MAKALO">
+        <div className="container grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+          <img
+            src={heroCloseup}
+            alt="Gros plan sur une table dressée et des chaises prêtes pour la réception d'un événement"
+            className="aspect-[4/3] w-full rounded-2xl object-cover shadow-card lg:order-2"
+            width={1200}
+            height={896}
+          />
+
+          <ul className="flex flex-col gap-6 lg:order-1">
+            {TRUST_POINTS.map((point) => (
+              <li key={point.title} className="flex items-start gap-4">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ivoire text-nuit">
+                  <point.icon className="size-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-sm font-bold text-nuit">{point.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-doux">{point.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
       {/* ------------------------------------------------- Comment ça marche */}
-      <section id="comment-ca-marche" className="makalo-section scroll-mt-20" aria-labelledby="etapes-title">
+      <section id="comment-ca-marche" className="makalo-section scroll-mt-20 bg-ivoire/60" aria-labelledby="etapes-title">
         <div className="container">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="etapes-title" className="makalo-h2">
@@ -391,8 +397,16 @@ export function HomePage() {
       {/* ------------------------------------------------ Devenir prestataire */}
       <section id="devenir-prestataire" className="makalo-section scroll-mt-20 pb-16" aria-labelledby="prestataire-title">
         <div className="container">
-          <div className="overflow-hidden rounded-2xl bg-nuit">
-            <div className="grid gap-10 p-8 sm:p-10 lg:grid-cols-2 lg:p-14">
+          <div className="relative overflow-hidden rounded-2xl bg-nuit">
+            <img
+              src={heroWide}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-br from-nuit via-nuit/95 to-nuit/75" />
+
+            <div className="relative grid gap-10 p-8 sm:p-10 lg:grid-cols-2 lg:p-14">
               <div>
                 <Badge variant="orange" className="mb-4 border-transparent bg-orange text-white">
                   Prestataires
