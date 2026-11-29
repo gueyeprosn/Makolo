@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "description": "MAKALO — Plateforme de location de materiel evenementiel au Senegal",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
