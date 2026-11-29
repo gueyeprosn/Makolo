@@ -19,7 +19,7 @@ import { useCategories, useCreateListing, useListingById, useUpdateListing } fro
 import { useAuth } from '@/hooks/use-auth';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 import { canEditListing } from '@/lib/permissions';
-import { listingSchema, type ListingValues } from '@/lib/validations';
+import { listingSchema, type ListingFormInput, type ListingValues } from '@/lib/validations';
 import { errorMessage } from '@/lib/errors';
 import { CITIES, PRICE_UNITS } from '@/constants';
 
@@ -41,7 +41,7 @@ export function ListingFormPage() {
   // En création, l'identifiant sert à rattacher les photos après enregistrement.
   const [draftId, setDraftId] = React.useState<string | null>(null);
 
-  const form = useForm<ListingValues>({
+  const form = useForm<ListingFormInput, unknown, ListingValues>({
     resolver: zodResolver(listingSchema),
     defaultValues: {
       title: '',

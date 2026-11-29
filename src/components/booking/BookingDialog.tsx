@@ -17,7 +17,7 @@ import { DatePicker } from '@/components/ui/date-picker';
 import { useToast } from '@/components/ui/toast';
 import { AvailabilityBadge } from '@/components/listings/AvailabilityBadge';
 import { useAvailability, useCreateBooking } from '@/hooks/use-bookings';
-import { bookingSchema, type BookingValues } from '@/lib/validations';
+import { bookingSchema, type BookingFormInput, type BookingValues } from '@/lib/validations';
 import { errorMessage } from '@/lib/errors';
 import { formatNumber } from '@/lib/utils';
 import type { ListingWithRelations } from '@/types';
@@ -44,7 +44,7 @@ export function BookingDialog({ listing, open, onOpenChange, initialDate }: Book
   // pour ne plus la réaligner automatiquement sur la date de début ensuite.
   const [toTouched, setToTouched] = React.useState(false);
 
-  const form = useForm<BookingValues>({
+  const form = useForm<BookingFormInput, unknown, BookingValues>({
     resolver: zodResolver(bookingSchema),
     defaultValues: {
       requested_from: initialDate ?? '',
